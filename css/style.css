@@ -1,0 +1,65 @@
+/* ===== Warna & font ===== */
+:root{--cream:#f8f2e7;--white:#fffdf9;--gold:#a98235;--light:#dcc58e;--ink:#4a3f30}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--white);color:var(--ink);text-align:center;padding-bottom:90px}
+body.locked{overflow:hidden}
+h2,h3,blockquote{font-family:'Cormorant Garamond',serif;font-weight:700}
+h2{font-size:2.4rem;margin-bottom:2rem}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-weight:400}
+section{position:relative;padding:80px 16px;overflow:hidden}
+.tint{background:var(--cream)}
+.narrow{max-width:620px}
+
+/* ===== Dekorasi bunga di sudut ===== */
+.floral::before,.floral::after,#cover::before,#cover::after{content:"";position:absolute;width:190px;height:190px;background:url(../assets/icons/flower.svg) center/contain no-repeat;pointer-events:none;z-index:1}
+.floral::before,#cover::before{top:-35px;left:-35px}
+.floral::after,#cover::after{bottom:-35px;right:-35px;transform:rotate(180deg)}
+
+/* ===== Loading & pembuka ===== */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream);font-size:3rem;transition:.6s}
+#loader span{animation:pulse 1.2s infinite alternate}
+#loader.hide{opacity:0;visibility:hidden}
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:24px;background:linear-gradient(#f8f2e755,#f8f2e7cc),var(--background-image) center/cover;transition:transform 1.2s cubic-bezier(.7,0,.2,1),visibility 1.2s}
+#cover.open{transform:translateY(-100%);visibility:hidden}
+/* Bingkai lengkung: ciri khas desain */
+.arch{width:min(100%,390px);padding:70px 24px 35px;background:#fffdf9ed;border:1px solid var(--gold);outline:1px solid var(--light);outline-offset:8px;border-radius:220px 220px 16px 16px;position:relative;z-index:2}
+.arch h1{font-size:4.2rem;margin:20px 0}
+
+/* ===== Beranda & mempelai ===== */
+.hero{min-height:100svh;display:grid;place-items:center;color:#fff;text-shadow:0 2px 12px #0009;background:linear-gradient(#0002,#0007),var(--background-image) center/cover}
+.hero .big{color:#fff;font-size:clamp(3.8rem,13vw,8rem)}
+blockquote{max-width:700px;margin:0 auto 4rem;font-size:1.45rem;font-style:italic;font-weight:500}
+blockquote footer{font:400 .9rem Jost;margin-top:12px;color:var(--gold)}
+.portrait{width:min(100%,280px);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 12px 12px;border:1px solid var(--gold);padding:8px;margin-bottom:20px}
+h3.script{font-size:2.5rem}
+
+/* ===== Countdown & kartu ===== */
+#countdown{display:flex;justify-content:center;gap:10px;margin-bottom:3rem}
+#countdown div{width:80px;padding:14px 0;background:var(--white);border:1px solid var(--light);border-radius:40px 40px 8px 8px}
+#countdown b{display:block;font:700 2rem 'Cormorant Garamond';color:var(--gold)}
+.card-event{height:100%;background:var(--white);border:1px solid var(--light);outline:1px solid var(--light);outline-offset:6px;border-radius:120px 120px 12px 12px;padding:50px 24px 30px}
+.btn{border-radius:50px;padding:10px 20px;margin:4px}
+.btn-gold{--bs-btn-color:#fff;--bs-btn-bg:#8d6b28;--bs-btn-hover-bg:#73561d;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#73561d;--bs-btn-active-color:#fff;--bs-btn-disabled-bg:#b9a37a;--bs-btn-disabled-color:#fff}
+.btn-outline-gold{--bs-btn-color:#8d6b28;--bs-btn-border-color:#a98235;--bs-btn-hover-bg:#8d6b28;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#73561d;--bs-btn-active-color:#fff}
+
+/* ===== Galeri & ucapan ===== */
+.gallery{columns:2;column-gap:12px;position:relative;z-index:2}
+.gallery img{width:100%;margin-bottom:12px;border-radius:12px;cursor:zoom-in}
+form{position:relative;z-index:2}
+.form-control,.form-select{margin-bottom:12px;border-color:var(--light);padding:12px}
+#list{max-height:420px;overflow:auto;margin-top:24px;text-align:left}
+.wish{border-bottom:1px solid var(--light);padding:14px 4px;overflow-wrap:anywhere}
+
+/* ===== Navigasi & tombol melayang ===== */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;width:min(94%,460px);display:flex;justify-content:space-around;padding:8px;background:#fffdf9f2;border:1px solid var(--light);border-radius:40px;box-shadow:0 8px 24px #4a3f3025}
+.bottom-nav a{color:var(--ink);text-decoration:none;font-size:.7rem;display:grid}
+.bottom-nav i{font-size:1.2rem;color:var(--gold)}
+.floating{position:fixed;right:14px;bottom:95px;z-index:20;display:grid;gap:8px}
+.floating button{width:44px;height:44px;border-radius:50%;border:1px solid var(--light);background:var(--white);color:var(--gold)}
+
+/* ===== Animasi kelopak ===== */
+#petals span{position:fixed;top:-20px;width:11px;height:15px;background:#e6c9a8;border-radius:80% 0;opacity:.7;z-index:60;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(90px,110vh) rotate(420deg)}}
+@keyframes pulse{to{transform:scale(1.15);opacity:.5}}
+@media(min-width:768px){.gallery{columns:3}.floral::before,.floral::after,#cover::before,#cover::after{width:300px;height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#petals{display:none}}
