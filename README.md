@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# Undangan Digital Raka & Alya
+# Undangan Digital Andriansyah & Adisty
 
 ## 1. Folder project
 Ekstrak `undangan-digital.zip`.
@@ -51,6 +51,3 @@ Setiap `git push` berikutnya otomatis ter-deploy.
 ## 7. Link nama tamu
 `https://nama-project.vercel.app/?to=Budi%20Santoso`
 Spasi ditulis `%20` atau `+`, tanda `&` ditulis `%26`.
-=======
-# KartuUndanganV2
->>>>>>> 1c69db167d78fe42efad695a1a21b10f0afcf478

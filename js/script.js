@@ -3,11 +3,11 @@
 const CONFIG = {
   couple: "Raka & Alya",
   events: {
-    akad: { title: "Akad Nikah", start: "2027-06-12T08:00:00+07:00", end: "2027-06-12T10:00:00+07:00",
-      maps: "",
+    akad: { title: "Akad Nikah", start: "2027-04-04T08:00:00+07:00", end: "2027-04-04T11:00:00+07:00",
+      maps: "https://www.google.com/maps?q=-6.7119265,106.883743&z=16",
       place: "Masjid Agung, Jl. Margonda Raya No. 1, Depok" },
-    resepsi: { title: "Resepsi", start: "2027-06-12T11:00:00+07:00", end: "2027-06-12T14:00:00+07:00",
-      maps: "",
+    resepsi: { title: "Resepsi", start: "2027-04-04T11:00:00+07:00", end: "2027-04-04T15:00:00+07:00",
+      maps: "https://www.google.com/maps?q=-6.7119265,106.883743&z=16",
       place: "Gedung Serbaguna, Jl. Margonda Raya No. 2, Depok" }
   }
 };
@@ -70,6 +70,37 @@ document.querySelectorAll(".gallery img").forEach((img) => {
   img.tabIndex = 0;
   img.onclick = () => { $("bigPhoto").src = img.src; bootstrap.Modal.getOrCreateInstance($("lightbox")).show(); };
   img.onkeydown = (e) => { if (e.key === "Enter") img.click(); };
+});
+
+// ===== WEDDING GIFT: SALIN REKENING & ALAMAT =====
+// Cara cadangan untuk browser yang tidak mendukung navigator.clipboard
+function copyFallback(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  const success = document.execCommand("copy");
+  area.remove();
+  return success;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    return copyFallback(text);
+  }
+}
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.onclick = async () => {
+    const success = await copyText($(button.dataset.copy).textContent.trim());
+    notify(success ? button.dataset.message : "Gagal menyalin, silakan salin manual");
+  };
 });
 
 // ===== BUKU UCAPAN =====
