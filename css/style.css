@@ -92,6 +92,11 @@ form{position:relative;z-index:2}
 @keyframes fall{to{transform:translate(90px,110vh) rotate(420deg)}}
 @keyframes pulse{to{transform:scale(1.15);opacity:.5}}
 
+/* ===== Warna kehadiran ===== */
+.hadir,.form-select.hadir{color:#1e7e34}
+.tidak-hadir,.form-select.tidak-hadir{color:#c62828}
+#attendance option{color:var(--ink)}
+
 /* ===== Layar tablet & desktop ===== */
 @media(min-width:768px){
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}

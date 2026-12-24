@@ -117,7 +117,11 @@ async function showWishes() {
       const item = document.createElement("div");
       item.className = "wish";
       const title = document.createElement("strong");
-      title.textContent = `${w.name} (${w.attendance})`;
+      title.textContent = `${w.name} `;
+      const status = document.createElement("span");
+      status.textContent = `(${w.attendance})`;
+      status.className = w.attendance === "Hadir" ? "hadir" : "tidak-hadir";
+      title.append(status);
       const text = document.createElement("div");
       text.textContent = w.message;
       item.append(title, text);
@@ -158,3 +162,11 @@ for (let i = 0; i < 16; i++) {
   p.style.animationDelay = -Math.random() * 15 + "s";
   $("petals").append(p);
 }
+
+// ===== WARNA PILIHAN KEHADIRAN =====
+function colorAttendance() {
+  const value = $("attendance").value;
+  $("attendance").classList.toggle("hadir", value === "Hadir");
+  $("attendance").classList.toggle("tidak-hadir", value === "Tidak hadir");
+}
+$("attendance").addEventListener("change", colorAttendance);
