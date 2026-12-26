@@ -97,6 +97,22 @@ form{position:relative;z-index:2}
 .tidak-hadir,.form-select.tidak-hadir{color:#c62828}
 #attendance option{color:var(--ink)}
 
+/* ===== Simbol & mempelai ===== */
+.couple-and{display:flex;align-items:center;justify-content:center;gap:14px}
+.couple-and span{font:400 4.5rem/1 'Great Vibes',cursive;color:var(--gold)}
+.couple-and::before,.couple-and::after{content:"";width:60px;height:1px;background:var(--gold)}
+@media(min-width:768px){.couple-and::before,.couple-and::after{display:none}}
+
+/* ===== Foto landscape ===== */
+.gallery img.landscape{column-span:all;display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+
+/* ===== Penutup ===== */
+.thanks-box{position:relative;z-index:2;max-width:620px;margin:0 auto}
+.thanks-box h2{font-size:clamp(3.2rem,12vw,5rem);margin-bottom:8px}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-size:1.5rem;margin-bottom:24px}
+.divider::before,.divider::after{content:"";width:80px;height:1px;background:var(--gold)}
+.thanks-names{font-size:2.6rem;margin-bottom:0}
+
 /* ===== Layar tablet & desktop ===== */
 @media(min-width:768px){
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
